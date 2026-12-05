@@ -1,0 +1,265 @@
+{
+  "name": "Student Enquiry Automation",
+  "nodes": [
+    {
+      "parameters": {
+        "formTitle": "Student Enquiry Form",
+        "formDescription": "Please fill in your details to enquire about our courses",
+        "formFields": {
+          "values": [
+            {
+              "fieldLabel": "Student Name",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Email Address",
+              "fieldType": "email",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Phone Number",
+              "fieldType": "number",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Course Interested",
+              "fieldType": "dropdown",
+              "fieldOptions": {
+                "values": [
+                  {
+                    "option": "BCA "
+                  },
+                  {
+                    "option": "BBA,"
+                  },
+                  {
+                    "option": "    BCom "
+                  },
+                  {
+                    "option": "MCA"
+                  },
+                  {
+                    "option": "Other"
+                  }
+                ]
+              }
+            },
+            {
+              "fieldLabel": "Message",
+              "fieldType": "textarea"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.formTrigger",
+      "typeVersion": 2.6,
+      "position": [
+        0,
+        96
+      ],
+      "id": "d9623486-e3b2-4216-aa30-2fcb0852e88c",
+      "name": "On form submission",
+      "webhookId": "5afa6d30-9d23-4b5b-869b-4f89f300967d"
+    },
+    {
+      "parameters": {
+        "sendTo": "vedanthgt17official@gmail.com",
+        "subject": "New Student Enquiry Received",
+        "message": "=<h2>New Student Enquiry!</h2>  <p><b>Student Name:</b> {{ $('On form submission').item.json['Student Name'] }}</p>  <p><b>Email:</b> {{ $('On form submission').item.json['Email Address'] }}</p>  <p><b>Phone:</b> {{ $('On form submission').item.json['Phone Number'] }}</p>  <p><b>Course:</b> {{ $('On form submission').item.json['Course Interested'] }}</p>  <p><b>Message:</b> {{ $('On form submission').item.json['Message'] }}</p>  <p>Please contact this student soon.</p>",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        448,
+        192
+      ],
+      "id": "6deb2f13-8d8c-4b28-ab4c-c58772e2e5d7",
+      "name": "Institution notification",
+      "webhookId": "ba1d54ca-55bf-4454-980f-ef921bd61515",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "8M8FfTskx0wckmBE",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sendTo": "={{ $json[\"Email Address\"] }}",
+        "subject": "=Student Enquiry Received – Thank You!",
+        "message": "=<h2>Hello {{ $json[\"Student Name\"] }},</h2>  <p>Thank you for contacting us!</p>  <p>We have received your enquiry regarding  <strong>{{ $json[\"Course Interested\"] }}</strong>.</p>  <p>Our admission team will contact you soon.</p>  <p>Thank you!</p>  <p>Best regards,<br> Admissions Team</p>",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        448,
+        0
+      ],
+      "id": "3bef570d-9d87-4ca3-ab48-079e2e42b295",
+      "name": "Student reply sender",
+      "webhookId": "47790001-c563-415a-8680-ca21e58c7221",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "8M8FfTskx0wckmBE",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "1HZ9Ff2NBUzZCK3c8zij1Uczk0UpNJt6hN8GbnEw0DK0",
+          "mode": "list",
+          "cachedResultName": "Student Enquiry Database",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1HZ9Ff2NBUzZCK3c8zij1Uczk0UpNJt6hN8GbnEw0DK0/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1HZ9Ff2NBUzZCK3c8zij1Uczk0UpNJt6hN8GbnEw0DK0/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Student Name": "={{ $json[\"Student Name\"] }}",
+            "Email Address": "={{ $json[\"Email Address\"] }}",
+            "Phone Number": "={{ $json[\"Phone Number\"] }}",
+            "Message": "={{ $json[\"Message\"] }}",
+            "Enquiry Date": "={{ $now }}",
+            "Course Interested": "={{ $json[\"Course Interested\"] }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "Student Name",
+              "displayName": "Student Name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Email Address",
+              "displayName": "Email Address",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Phone Number",
+              "displayName": "Phone Number",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Course Interested",
+              "displayName": "Course Interested",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Message",
+              "displayName": "Message",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Enquiry Date",
+              "displayName": "Enquiry Date",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        224,
+        96
+      ],
+      "id": "4e81cf36-0261-4018-ad43-31901b44b0e5",
+      "name": "Database",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "cd2eW28WGqex5Xv4",
+          "name": "Google Sheets account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "On form submission": {
+      "main": [
+        [
+          {
+            "node": "Database",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Database": {
+      "main": [
+        [
+          {
+            "node": "Student reply sender",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Institution notification",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "ee862524-1315-4787-8225-a993fa72a6cf",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "0f1568733aa8f8e3aeff76f0a0e35ddef73cb8f886b10d9ceafc878a3eee0554"
+  },
+  "nodeGroups": [],
+  "id": "r1zLT4cCsAQJWCNc",
+  "tags": []
+}
