@@ -64,7 +64,7 @@
     },
     {
       "parameters": {
-        "sendTo": "vedanthgt17official@gmail.com",
+        "sendTo": "YOUR_EMAIL_ADDRESS",
         "subject": "New Student Enquiry Received",
         "message": "=<h2>New Student Enquiry!</h2>  <p><b>Student Name:</b> {{ $('On form submission').item.json['Student Name'] }}</p>  <p><b>Email:</b> {{ $('On form submission').item.json['Email Address'] }}</p>  <p><b>Phone:</b> {{ $('On form submission').item.json['Phone Number'] }}</p>  <p><b>Course:</b> {{ $('On form submission').item.json['Course Interested'] }}</p>  <p><b>Message:</b> {{ $('On form submission').item.json['Message'] }}</p>  <p>Please contact this student soon.</p>",
         "options": {}
@@ -113,10 +113,10 @@
         "operation": "append",
         "documentId": {
           "__rl": true,
-          "value": "1HZ9Ff2NBUzZCK3c8zij1Uczk0UpNJt6hN8GbnEw0DK0",
+          "value": "YOUR_GOOGLE_SHEET_ID",
           "mode": "list",
           "cachedResultName": "Student Enquiry Database",
-          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1HZ9Ff2NBUzZCK3c8zij1Uczk0UpNJt6hN8GbnEw0DK0/edit?usp=drivesdk"
+          "cachedResultUrl": ""
         },
         "sheetName": {
           "__rl": true,
