@@ -28,10 +28,9 @@ Students submit their details through an online form. The workflow automatically
 5. An enquiry notification is sent to the college/admin.
 
 ## Project Type
-AI & Workflow Automation
+Workflow Automation
 
 ## Author
 Vedanth G T
 
-GitHub: https://github.com/CodeWithVedanth
 GitHub: https://github.com/CodeWithVedanth
